@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://earth.google.com/kml/2.0">
+    <Document>
+        <name>Track</name>
+        <description>
+            exported from u-center
+            http://www.u-blox.com
+        </description>
+        <visibility>1</visibility>
+    	<Style id="style5">
+            <LineStyle>
+                <color>7FFF0000</color>
+                <width>7</width>
+            </LineStyle>
+        </Style>
+    	<Style id="style6">
+            <LineStyle>
+                <color>7FFFFF00</color>
+                <width>7</width>
+            </LineStyle>
+        </Style>
+    	<Style id="style7">
+            <LineStyle>
+                <color>7F00FF00</color>
+                <width>7</width>
+            </LineStyle>
+        </Style>
+    	<Style id="style8">
+            <LineStyle>
+                <color>7F00C0FF</color>
+                <width>7</width>
+            </LineStyle>
+        </Style>
+    	<Style id="style15">
+            <LineStyle>
+                <color>7FC000C0</color>
+                <width>7</width>
+            </LineStyle>
+        </Style>
+    	<Style id="style4">
+            <LineStyle>
+                <color>7F0000FF</color>
+                <width>7</width>
+            </LineStyle>
+        </Style>
+    </Document>
+</kml>

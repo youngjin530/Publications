@@ -1,0 +1,34 @@
+clear all;
+clc;
+
+%% Parameter Define
+
+tau_f=0.05;
+V=36/3.6;
+Kf=4.5;
+Cf=50000;
+Cr=50000;
+m=400;
+I=260;
+lf=0.689;
+lr=0.591;
+l=(lf+lr)/2;
+wc=5;
+Kp=400000;
+Ki=200000;
+
+%transfer function
+gf1=2*lf*Cf/I;
+gf0=4*l*Cf*Cr/(m*I*V);
+gm1=1/I;
+gm0=2*(Cr+Cf)/(m*I*V);
+
+
+
+A=[-2*(Cf+Cr)/(m*V) -1-2*(lf*Cf-lr*Cr)/(m*V*2);-2*(lf*Cf-lr*Cr)/In -2*(lf*lf*Cf+lr*lr*Cr)/(In*V)];
+B=[2*Cf/(m*V) 0 ; 2*lf*Cf/In 1/In];
+C=[1 1];
+D=[0 0];
+
+%% Input data
+delta=0.2;

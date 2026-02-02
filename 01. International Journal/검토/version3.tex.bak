@@ -1,0 +1,793 @@
+
+
+% correct bad hyphenation here
+\hyphenation{op-tical net-works semi-conduc-tor}
+\documentclass[conference, a4paper,twocolumn]{IEEEtran}
+
+\usepackage[dvipdfm]{graphicx}                                  % Graphic viewer
+%\usepackage{cuted,flushend}
+%\usepackage{latexsym}
+%\usepackage{midfloat}
+%\usepackage{multicol}
+%\usepackage{amssymb}
+%\usepackage{color}
+
+\usepackage{amsmath}
+\usepackage{subfigure,url,verbatim}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+%
+% paper title
+% can use linebreaks \\ within to get better formatting as desired
+
+
+\title{The Direct Yaw-Moment Control to Follow the Neutral steering Path regardless of Velocity
+}
+
+
+% author names and affiliations
+% use a multiple column layout for up to three different
+% affiliations
+
+
+
+
+% make the title area
+\maketitle
+
+
+\begin{abstract}
+This paper presents the new curvature control of the EV with new curvature parameter.
+In previous researches, the direct yaw-moment (DYC) control is proposed to increase the
+stability of the vehicle, but maneuverability has not been discussed sufficiently.
+The car handling condition which is called the index parameter
+of maneuverability is dependent on the vehicle velocity.
+To achieve the desired vehicle's cornering path, the car handling
+condition must be considered sufficiently. To control the cornering path, the curvature in real time
+must be measured.
+In this paper, We proposed the new curvature parameter for the curvature
+  control system by using a cheep IMU sensor. By using the new parameter, curvature method
+  is proposed which gives the car handling condition
+ regardless of the longitudinal speed. The proposed controller is based on the PI controller to feedback the curvature parameter.
+The controlled system shows the advantages of DYC regarding to the reference trajectory by the dual motor system.
+With respect to the uncontrolled model, the effectiveness of the proposed method is validated by numerical examples.
+
+
+\end{abstract}
+% IEEEtran.cls defaults to using nonbold math in the Abstract.
+% This preserves the distinction between vectors and scalars. However,
+% if the conference you are submitting to favors bold math in the abstract,
+% then you can use LaTeX's standard command \boldmath at the very start
+% of the abstract to achieve this. Many IEEE journals/conferences frown on
+% math in the abstract anyway.
+
+% no keywords
+\begin{keywords}
+%\boldmath
+DYC, Neutral steer, EV, maneuverability control.
+\end{keywords}
+
+
+
+% For peer review papers, you can put extra information on the cover
+% page as needed:
+% \ifCLASSOPTIONpeerreview
+% \begin{center} \bfseries EDICS Category: 3-BBND \end{center}
+% \fi
+%
+% For peerreview papers, this IEEEtran command inserts a page break and
+% creates the second title. It will be ignored for other modes.
+\IEEEpeerreviewmaketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+These days
+
+ For micro electric vehicles (MEVs), an electric differential
+system is widely used. A dual motor electric differential
+system control the MEV to turns well even though the disturbance
+torque is applied to the vehicle. There are may vehicle chassis
+control systems for an electric vehicle. They enhance the MEV's
+stability and handling performance. The antislip control of
+the vehicle is proposed to maintain the stability when the
+vehicle drives on the slippery road [1]. The direct
+yaw-moment (DYC) control is common algorithm that control the
+yaw moment of vehicle by using dual traction motors.
+
+Many papers about DYC have been proposed in [2]-[3]. These control methods design DYC to increase stability of the EV.
+The DYC was developed in [4] with the yaw moment observer which estimates the immeasurable yaw rate terms.
+Using the yaw moment observer, the controller compensates the disturbance applied to the EV to keep the reference trajectory.
+When the yaw rate is not the same as the desired yaw rate for cornering, yaw moment observer finds the differences between real value and desired value of yaw rate.
+The perspective of DYC control is feedback the difference of yaw rate for desired cornering regardless of disturbances.
+
+However, there are few papers about maneuverability design. The main problems of maneuverability design is the vehicle handling condition.
+The vehicle handling condition is velocity dependency.
+Cornering curvature of the path is relevant to relationship between steering angle and velocity. If the steering angle keeps at constant value,
+the radius of the cornering action is affected by the velocity. This vehicle handling condition can be classified as 3 groups; understeer, oversteer, neutralsteer.
+As the velocity increases, understeering vehicle's radius of path gets larger, oversteering vehicle's radius of path gets smaller and neutral steering vehicle's curvature keeps constant.
+The vehicle handling condition is the characteristic of the vehicle. It is determined based on the structure of the vehicle.
+If the electric differential controls the vehicle handling condition, it is useful to control maneuverability regardless of the structure of the vehicles.
+
+For this purpose, some papers developed the control system for
+maneuverability design. In [5] the feasibility of the steering
+condition is analyzed. But the DYC control system has not been
+discussed.In [6] synthesis problem of control system has been
+discussed. To achieve the desired path by driving, the paper
+proposed the DYC controller regardless of car handling condition.
+However they don't consider of the experimental environment.
+There is no way to feedback the DYC values because they don't
+consider the way to measure the control parameters. Because the control parameter
+is so complicated, developing control system is unreal.
+
+In this paper, the DYC control algorithm for desired car handling condition is derived when the EV drives at the arbitrary velocity.
+To control the vehicle handling condition, we must measure the curvature of the vehicle path in real time.
+The conventional method for measuring the radius of the path used the gps or the laser sensor. The gps can measure the trajectory of the vehicle in real time accurately. However
+the gps sensor is very expensive to use in the small MEV.
+We propose the new parameter for measuring the the radius of the path by using a cheep IMU sensor.
+The IMU sensor is the basic equipment for DYC control system. The new curvature parameter is measured by the IMU sensor easily. The novel DYC control using the new curvature parameter is proposed in this paper.
+This control structure allows us to set the same car handling condition whenever at any longitudinal speed. First, the dynamics of the EV and the steering condition is introduced.
+Then, the reference law which is used to find the reference curvature of cornering is introduced. Thirdly, the DYC method is derived by using PI controller.
+Finally, the results of simulation and experiment are introduced to show the effectiveness of the proposed method.
+
+ Many papers about DYC have been proposed in [1]-[2]. These control methods design DYC to increase stability of the EV.
+The DYC was developed in [3] with the yaw moment observer which estimates the immeasurable yaw rate terms.
+Using the yaw moment observer, the controller compensates the disturbance applied to the EV to keep the reference trajectory.
+When the yaw rate is not the same as the desired yaw rate for cornering, yaw moment observer finds the differences between real value and desired value of yaw rate.
+The perspective of DYC control is feedback the difference of yaw rate for desired cornering regardless of disturbances.
+
+ However, there are few papers about maneuverability design. In [4] the feasibility of the steering condition is analyzed. But overall control system has not been discussed.
+In [5] synthesis problem of control system has been discussed. To achieve the desired path by driving, the paper proposed the DYC controller regardless of car handling condition.
+But the mechanical saturation of steering angle has not been discussed and changing input value of steering angle has not been discussed also.
+
+In this paper, the DYC control algorithm for desired car handling condition is derived when the EV drives at the arbitrary velocity.
+This control structure allows us to set the same car handling condition whenever at any longitudinal speed. First, the dynamics of the EV and the steering condition is introduced.
+Then, the reference law which is used to find the reference curvature of cornering is introduced. Thirdly, the DYC method is derived by using PI controller.
+Finally, the result of simulation is introduced to show the effectiveness of the proposed method.
+
+\section{Vehicle Dynamics for DYC of the cornering curvauture}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{The Dynamics of The Vehicle}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-------------------------------------------------------------------------------
+\begin{figure}[]
+\centering
+\includegraphics[width=13cm]{1.1_bicycle.eps}
+\caption{The bicycle model.}
+\label{bicycle}
+\end{figure}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure}[]
+\centering
+\includegraphics[width=13cm]{1.2_lateral.eps}
+\caption{Lateral force regard to the tire slip angle.}
+\label{lateral}
+\end{figure}
+%-------------------------------------------------------------------------------
+
+As shown in Fig.\ref{bicycle}, the lateral motion dynamics of vehicle is modeled as the bicycle model [6].
+ The motion equations of the lateral motion can be derived as:
+\begin{eqnarray}
+& & mv_x(\frac{d\beta}{dt}+\gamma)=2(f_f+f_r),\\
+& & I\frac{d\gamma}{dt}=M_z + M_t+M_d, \label{1.1}
+\end{eqnarray}
+where $f_r$ and $f_f$ are the lateral force of front and rear tires. $\beta$ is the vehicle slip angle.
+ $\gamma$ is the yaw rate of the vehicle.
+
+The lateral force is proportional to the value of tire slip angle. \ref{lateral} The lateral force can be linearized within saturation slip angle point.
+The gradient of the plot is denoted stiffness value $'C'$. The lateral force can be expressed as $F_y=C\times\alpha$. $F_y$ is lateral force, $C$ is stiffness value
+and $\alpha$ is tire slip angle.
+
+Using above equations, the lateral dynamics of sideslip angle and yaw rate can be derived as following equation.
+Yaw rate and body slip angle can be varied by the input values of differential motor torque moment and steering angle.
+
+\begin{eqnarray}
+\left[ \begin{array}{c}
+\dot{\beta} \\
+\dot{\gamma}
+\end{array} \right]&=&\left[ \begin{array}{cc}
+-\frac{2(C_f+C_r)}{mv} & -1-\frac{2(l_fC_f-l_rC_r)}{mv^2} \\
+-\frac{2(l_fC_f-l_rC_r)}{I} & -\frac{2({l_f}^2C_f+{l_r}^2C_r)}{Iv} \\
+\end{array} \right]\left[ \begin{array}{c}
+{\beta} \\
+{\gamma}
+\end{array} \right]\nonumber\\
+& &+\left[ \begin{array}{cc}
+\frac{2C_f}{mv} & 0 \\
+\frac{2l_fC_f}{I} & \frac{1}{I} \\
+\end{array} \right]\left[ \begin{array}{c}
+{\delta} \\
+{N_z}
+\end{array} \right].
+\end{eqnarray}
+\begin{eqnarray*}
+\frac{\gamma (s)}{\delta (s)}&=&\frac{g_{f1} s +g_{f0}}{s^2 + a_1 s+a_2},\frac{\gamma (s)}{N_z (s)}=\frac{g_{m1} s +g_{m0}}{s^2 + a_1 s+a_2}\\
+\frac{\beta (s)}{\delta (s)}&=&\frac{g_{b0}}{s^2 + a_1 s+a_2}\\
+g_{f1}&=&\frac{2l_fC_f}{I}, \ g_{f0}=\frac{4lC_fC_r}{mIv_x}\\
+g_{m1}&=&\frac{1}{I}, \ g_{m0}=\frac{2(C_f+C_r)}{mIv_x}\\
+g_{f0}&=&-\frac{2l_fC_f}{I}-\frac{2(l_fC_f-l_rC_r)}{mIv^2_x}\\
+a_1&=&\frac{2(C_f+C_r)}{mv_x} + \frac{2({l_f}^2 C_r + {l_r}^2 C_r)}{Iv_x}\\
+a_2&=&\frac{4l^2 C_f C_r}{mIv^2_x} - \frac{2({l_f} C_r + {l_r} C_r)}{I}\label{state}
+\end{eqnarray*}
+
+The followings are the symbols of EV model.
+\begin{eqnarray*}
+ & &\alpha: \textrm{tire slip angle.}\\
+ & &\delta: \textrm{steering angle.}\\
+ & &\vec{v}:\textrm{velocity vector.}\\
+ & &M: \textrm{mass of the EV.}\\
+ & &l_f,l_r: \textrm{distances between the C.O.G. and wheel axle.}\\
+ & &l_p: \textrm{wheelbase.}\\
+ & &C_f, C_r: \textrm{stiffness at rear and front tire.}\\
+ & &f: \textrm{differential force.}\\
+ & &M_z: \textrm{differential motor torque moment due to differential force.}\\
+ & &M_t: \textrm{torque moment from lateral force of tire.}\\
+ & &M_d: \textrm{disturbance torque moment applied to the vehicle.}
+\end{eqnarray*}
+
+There are two states to be controlled and two controllable inputs. The yaw rate can be controlled by steering angle and differential motor torque moment.
+The basic principal of the DYC is to control the yaw moment. Using the motor torque moment as controllable input, we can control the yaw rate to be equal to the reference value.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{The Vehicle Handling Condition}
+
+We can classify the handling condition by varying the speed of the vehicle.
+Assuming the EV is accelerated with a constant steering angle. When the cornering's curvature becomes smaller,
+vehicle is on an oversteering action;If the vehicle draws the same circle, the vehicle is neutral steer;
+when the curvature of the vehicle becomes larger, the vehicle is understeer.
+
+ Usually the vehicle is understeer when the vehicle turns a corner. The vehicle's cornering curvature gets larger when it accelerates longitudinal velocity.
+  The handling condition is affected by vehicle's parameters. The understeer vehicle satisfies the condition equation; $l_fC_f-l_rC_r < 0$.
+
+ In the understeering condition, the cornering curvature varies as the vehicle's longitudinal speed changes. As the vehicle's speed gets faster, the vehicle slip angle gets larger too.
+ Which means that the direct lateral acceleration from vehicle slip angle affects the curvature to large. the vehicle slip angle in case of understeering is illustrated in Fig.\ref{neutral}.
+%-------------------------------------------------------------------------------
+\begin{figure}[]
+\centering
+\includegraphics[width=14cm]{1.3_neutral.eps}
+\caption{The vehicle handling condition.}
+\label{neutral}
+\end{figure}
+%-------------------------------------------------------------------------------
+
+\subsubsection{Reference model of neutral steering}
+
+The vehicle state equation of neutral steering is express as
+\begin{eqnarray}
+\dot{\tilde{x}}&=&A(v_c)\tilde{x}+B(v_c)\tilde{u},\nonumber\\
+\tilde{x}&=&\left[ \begin{array}{c}
+\dot{\tilde{\beta}}\\
+\dot{\tilde{\gamma}}
+\end{array} \right] ,
+u(t)=\left[ \begin{array}{c}
+{\delta} \\
+{N_z}
+\end{array} \right],\nonumber\\
+A(v_c)&=&\left[ \begin{array}{cc}
+-\frac{2(C_f+C_r)}{mv_c} & -1-\frac{2(l_fC_f-l_rC_r)}{mv_c^2} \\
+-\frac{2(l_fC_f-l_rC_r)}{I} & -\frac{2({l_f}^2C_f+{l_r}^2C_r)}{Iv_c} \\
+\end{array} \right],\nonumber\\
+\tilde{B}(v_c)&=&\left[ \begin{array}{cc}
+\frac{2C_f}{mv_c} & 0 \\
+\frac{2l_fC_f}{I} & \frac{1}{I} \\
+\end{array} \right], \label{neutraleqn}
+\end{eqnarray}
+
+ $v_c$ is constant longitudinal velocity.
+
+\subsubsection{Reference model of under steering}
+Recall to equation [\ref{state}]. If parameters satisfy $l_fC_f-l_rC_r < 0$, the vehicle handling condition is understeer.
+\begin{eqnarray}
+\dot{x}&=&A(v_x)x(t)+B(v_x)u(t),\nonumber\\
+x(t)&=&\left[ \begin{array}{c}
+{\beta} \\
+{\gamma}
+\end{array} \right] ,
+u(t)=\left[ \begin{array}{c}
+{\delta} \\
+{N_z}
+\end{array} \right],\nonumber\\
+A(v_x)&=&\left[ \begin{array}{cc}
+-\frac{2(C_f+C_r)}{mv} & -1-\frac{2(l_fC_f-l_rC_r)}{mv^2_x} \\
+-\frac{2(l_fC_f-l_rC_r)}{I} & -\frac{2({l_f}^2C_f+{l_r}^2C_r)}{Iv_x} \\
+\end{array} \right],\nonumber\\
+B(v_x)&=&\left[ \begin{array}{cc}
+\frac{2C_f}{mv} & 0 \\
+\frac{2l_fC_f}{I} & \frac{1}{I} \\
+\end{array} \right],
+\end{eqnarray}
+
+From the definition of the vehicle handling condition, vehicle driving path is velocity dependency. The state equation of the vehicle model is determined by the value of velocity in \ref{state}.
+If the velocity keeps constant, the model equation for the vehicle don't change regard to the time. We can consider this equation as the state equation of neutral steering model [\ref{neutraleqn}].
+Otherwise, The state equation of the vehicle can be regarded as the understeer model if parameters satisfy $l_fC_f-l_rC_r < 0$, velocity changes constantly.
+
+\subsection{Relationship with curvature and velocity of the vehicle}
+When the vehicle turns a corner at a constant radius, the dynamics can be expressed as follow
+\begin{eqnarray}
+& &F_{yf}+F_{yr}=m\frac{{V_x}^2}{R}\\
+& &F_{yf}l_f-F_{yr}l_r=0\\
+& &F_{yr}=m\frac{l_f}{L}\frac{{v_x}^2}{R}\\
+& &F_{yf}=m\frac{l_r}{L}\frac{{v_x}^2}{R}
+\end{eqnarray}
+
+Where L is total length between rear tire and front tire which is the summation of $l_f$ and $l_r$.
+The summation of the lateral forces at front tire and rear tire is the same the centrifugal force.
+Also, the torque moment from the lateral force is zero. Above equation can be rearranged by using tire stiffness value.
+
+\begin{eqnarray}
+\alpha_f&=&\frac{F_{yf}}{2C_f}=\frac{m_r}{2C_f}\frac{{v_x}^2}{R},\space\space\alpha_r=\frac{m_f}{2C_r}\frac{{v_x}^2}{R}\\
+\delta&=&\frac{L}{R}+\alpha_f-\alpha_r=\frac{L}{R}+\bigg{(}\frac{m_r}{2C_f}-\frac{m_f}{2C_r}\bigg{)}\frac{{v_x}^2}{R}\nonumber\\
+&=&\frac{l_f+l_r}{R}+\bigg{(}\frac{mlrC_r-mlfC_f}{2C_fC_r(l_f+l_r)}\bigg{)}\frac{{v_x}^2}{R}
+\end{eqnarray}
+
+Where $m_r$ means $m\frac{l_f}{L}$, $m_f$ means $m\frac{l_r}{L}$. The steering angle consists of tire slip angle and curvature of the path.
+Substituting above equations, we can derive the equation about curvature.
+
+\begin{eqnarray}
+\frac{1}{R}=\frac{1}{l_f+l_r+\bigg{(}\frac{ml_rC_r-ml_fC_f}{2C_fC_r(l_f+l_r)}\bigg{)}{v_x}^2}|\delta|
+\end{eqnarray}
+
+The curvature of the vehicle path is related to the steering angle and longitudinal velocity. If the steering angle keeps constant value, the curvature
+is affected the longitudinal velocity only. This equation explains the vehicle handling condition. The longitudinal velocity is important factor to determine the curvature of the vehicle.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{The curvature}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Conventional methods for measuring the curvature}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-------------------------------------------------------------------------------
+\begin{figure}[h]
+\centering
+\includegraphics[width=14cm]{3.0_conven.eps}
+\caption{Predicting vehicle path from the GPS sensor.}
+\label{conven}
+\end{figure}
+%-------------------------------------------------------------------------------
+For neutral steering curvature control system, we must measure the curvature of the vehicle path in real time.
+There are ways to measure the curvature. First, we can draw the driving path by using the GPS sensor. The position of the vehicle can be measured easily by using the GPS.
+Many paper used the GPS for detecting the actual path of the vehicle[1]-[2]. However, the GPS sensor is expensive equipment for a MEV. The accurate GPS sensor's price is over the $\$10000$.
+The other way to measure the vehicle path is prediction from the kalman filter[3]-[4]. They intetrals the longitudinal acceleration and lateral acceleration from IMU sensor and derive the position from velocity finally.
+However, the predicted position is not accurate information because of offset error, slip effect and so on.
+
+In this work, we suggest new curvature parameter for curvature control. It is instantaneous curvature parameter which can be measured by the IMU sensor easily. It doesn't need integral step.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Curvature expression by using the new parameter k}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Definition of k}
+The curvature radius R can be denoted by $k$. We set $R=1/|k|$. k can be expressed as follow.
+\begin{eqnarray*}
+k=\frac{\dot{\beta}+\gamma}{v}.
+\end{eqnarray*}
+
+The parameter $k$ can be regarded as a measure of the curve in a moment.
+As the definition of the curvature, the position of vehicle can be expressed by using k[13].
+ \begin{eqnarray}
+\theta(t)&=& \int_0^t v(\tau)k(\tau)d\tau+\theta(0),\nonumber\\
+x(t)&=& \int_0^t v(\tau)\cos\theta(\tau)d\tau+x(0),\nonumber\\
+y(t)&=& \int_0^t v(\tau)\sin\theta(\tau)d\tau+y(0).
+\end{eqnarray}
+
+$k$ is a powerful measurement of curve because k is expressed by yawrate, body slip angle and steering angle.
+We made vehicle state equation for yaw rate and body angle. The state equation's input terms are steering angle and motor torque moment.
+It means that k is an output of the vehicle system.
+So we can determine the curvature by controlling the input variable steering angle and motor torque moment.
+
+\subsection{Measurability of k}
+The lateral acceleration can be obtained from the kinematical relationship in Fig.\ref{vehicleframe}.
+\begin{eqnarray}
+a_y&=&v_x \gamma
++\dot{v}_y \nonumber\\
+&=&v_x \gamma+v_x\dot{\beta}.
+\end{eqnarray}
+
+Let the $A_{ymeas}$ the lateral acceleration output value from the IMU sensor. By using the IMU sensor, we can find the lateral acceleration, longitudinal acceleration and yaw rate.
+ \begin{eqnarray*}
+A_{ymeas}=(\gamma+\dot{\beta})v_x.
+\end{eqnarray*}
+
+From the definition of the parameter k, we rearrange the equation by using the output value of the IMU sensor.
+\begin{eqnarray}
+k=\frac{(\gamma+\dot{\beta})}{v_x}=\frac{(\gamma+\frac{A_{ymeas}}{v_x}-\gamma)}{v_x}= \frac{A_{ymeas}}{v^2_x}.
+\end{eqnarray}
+
+Contrary to the curvature, R, which need the expensive instrument to measure, the new parameter k needs the IMU sensor only to measure.
+The IMU sensor is a basic equipment for the stability control. Using the parameter k, we can control the curvature independently without additional equipments.
+
+ \subsection{Dynamics for the curvature control system}
+from the definition of ankermann steering angle, we can define the cornering curvature by using longitudinal velocity and yaw rate when the vehicle's driving curvature keeps constant.
+In this case, the vehicle drives at constant velocity. So the curvature of the cornering can be expressed by simple ratio of velocity to yaw rate (Fig.\ref{ankermann}).
+
+where the yaw rate $\gamma$ and curvature $R$ are given as
+
+\begin{eqnarray}
+\gamma&=&\dot{\theta}=\frac{V}{R}\nonumber\\
+R&=&\frac{V}{\gamma}
+\end{eqnarray}
+%-------------------------------------------------------------------------------
+\begin{figure}[h]
+\centering
+\includegraphics[width=8cm]{3.1_ankermann.eps}
+\caption{the vehicle model at constant curvature.}
+\label{ankermann}
+\end{figure}
+%--------------------------
+
+when we control the cornering curvature, we can control the curvature by controlling yaw rate only in cased of turning at constant curvature.
+However, yaw rate is not an only factor but also a differential vehicle slip angle $\dot{\beta}$ that affect the cornering curvature.
+The lateral acceleration is given as following equation in Fig. \ref{vehicleframe}.
+\begin{eqnarray}
+a_y&=&v_x \gamma
++\dot{v}_y\nonumber\\
+&=&v_x \gamma+v_x\dot{\beta}
+\end{eqnarray}
+
+
+the centrifugal acceleration for keeping radius is proportional to the yaw rate.
+\begin{eqnarray}
+a_{cent}=\frac{v^2_x}{R}=v_x\gamma
+\end{eqnarray}
+
+
+Hence, the overall lateral accelerate equation regarding the centrifugal acceleration is obtained.
+\begin{eqnarray}
+a_y&=&v_x \gamma
++\dot{v}_y \nonumber\\
+&=&a_{cent}+v_x\dot{\beta}
+\end{eqnarray}
+
+The second term is a direct lateral acceleration term from the vehicle slip angle. So, we must consider the differential vehicle slip angle when we control the cornering curvature.
+%-------------------------------------------------------------------------------
+\begin{figure}[h]
+\centering
+\includegraphics[width=10cm]{3.2_vehicleframe.eps}
+\caption{Vehicle frame axis when the vehicle turns the corner.}
+\label{vehicleframe}
+\end{figure}
+%--------------------------
+
+In this paper, we developed a control system that understeer vehicle drives like the neutralsteer vehicle. The controlled vehicle keep the radius when the vehicle accelerates the longitudinal speed.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{DYC Control system}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \subsection{Review on the conventional DYC control method}
+ The performance of the yaw moment control method based on the yaw moment observer was presented in[1]-[3](Fig.\ref{conventional}). These papers focus on the vehicle's stability.
+The conventional DYC algorithm feedbacks the yaw rate only to stabilize the vehicle motion. Because the conventional system controls the yaw rate only, they don't regard maneuverability and curvature control.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 4 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[!h]\centering
+\includegraphics [width=1\hsize]{conventional.eps}
+\caption{The conventional DYC algorithm} \label{conventional}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \subsection{The Proposed DYC control for neutral steering}
+ The proposed DYC system controls not the yaw rate but the curvature radius. However, the curvature radius is hard to measure.
+ If we want to measure the  cornering radius of the vehicle, we would need an expensive experiment equipment like the three-dimensional laser instrument to measure the vehicle and center of the corner.
+
+
+   In this paper, a new parameter, $k$, to estimate curvature radius is presented. The new parameter can be measured by a cheep IMU sensor easily. The overall schematic of the proposed DYC system is illustrated in Fig.\ref{proposed}.
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 4 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[!h]\centering
+\includegraphics [width=1\hsize]{proposed.eps}
+\caption{The Schematic of the proposed system.} \label{proposed}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The functional schematic consists of three subsystems; Reference law; active steering law; PI controller.
+Using the reference law, we find the reference curvature parameter ($\tilde{k}$)that
+ vehicle follows the reference curvature trajectory when the vehicle's velocity is a constant.
+ In PI control system, the motor torque moment feedbacks the difference between reference parameter $\tilde{k}$ and measured parameter $k$.
+In active steering law part, the active steering angle is derived. With active steering angle, the EPS can help the vehicle to follow the reference path easily.
+The active steering angle can be treated as the the feedforward system.
+
+\subsection{Curvature expression by using the new parameter k}
+\subsubsection{Definition of k}
+The curvature radius R can be denoted by $k$. We set $R=1/|k|$. k can be expressed as follow.
+\begin{eqnarray*}
+k=\frac{\dot{\beta}+\gamma}{v}.
+\end{eqnarray*}
+
+The parameter $k$ can be regarded as a measure of the curve in a moment.
+As the definition of the curvature, the position of vehicle can be expressed by using k[13].
+ \begin{eqnarray}
+\theta(t)&=& \int_0^t v(\tau)k(\tau)d\tau+\theta(0),\nonumber\\
+x(t)&=& \int_0^t v(\tau)\cos\theta(\tau)d\tau+x(0),\nonumber\\
+y(t)&=& \int_0^t v(\tau)\sin\theta(\tau)d\tau+y(0).
+\end{eqnarray}
+
+$k$ is a powerful measurement of curve because k is expressed by yawrate, body slip angle and steering angle.
+We made vehicle state equation for yaw rate and body angle. The state equation's input terms are steering angle and motor torque moment.
+It means that k is an output of the vehicle system.
+So we can determine the curvature by controlling the input variable steering angle and motor torque moment.
+
+\subsubsection{Measurability of k}
+The lateral acceleration can be obtained from the kinematical relationship in Fig.\ref{vehicleframe}.
+\begin{eqnarray}
+a_y&=&v_x \gamma
++\dot{v}_y \nonumber\\
+&=&v_x \gamma+v_x\dot{\beta}.
+\end{eqnarray}
+
+
+Let the $A_{ymeas}$ the lateral acceleration output value from the IMU sensor. By using the IMU sensor, we can find the lateral acceleration, longitudinal acceleration and yaw rate.
+ \begin{eqnarray*}
+A_{ymeas}=(\gamma+\dot{\beta})v_x.
+\end{eqnarray*}
+
+
+From the definition of the parameter k, we rearrange the equation by using the output value of the IMU sensor.
+\begin{eqnarray}
+k=\frac{(\gamma+\dot{\beta})}{v_x}=\frac{(\gamma+\frac{A_{ymeas}}{v_x}-\gamma)}{v_x}= \frac{A_{ymeas}}{v^2_x}.
+\end{eqnarray}
+
+Contrary to the curvature, R, which need the expensive instrument to measure, the new parameter k needs the IMU sensor only to measure.
+The IMU sensor is a basic equipment for the stability control. Using the parameter k, we can control the curvature independently without additional equipments.
+
+\subsection{Reference law}
+We must set the information of reference curvature value before we make the PI controller.
+Reference curvature which make vehicle turn constant radius can be derived from  the neutral steering model.
+Based on the reference model of neutral steer (8), we set the constant velocity $v_c$ to define cornering radius.
+If the reference curvature parameter is denoted as $\tilde{k}$, reference parameter can be expressed as
+\begin{eqnarray}
+\tilde{k}&=&\frac{\dot{\tilde{\beta}}+\tilde{\gamma}}{v_c}\nonumber\\
+&=&\frac{1}{v_c}\bigg{[} -\frac{2(C_f+C_r)}{mv_c} \tilde{\beta}-\bigg{(}\frac{2(C_fl_f-C_rl_r)}{mv^2_c}-1\bigg{)}\tilde{\gamma}\nonumber\\
+& &+2\frac{C_f}{mv_c}\delta +\tilde{\gamma}\bigg{]}\nonumber\\
+&=&-\frac{2(C_f+C_r)}{mv^2_c}\tilde{\beta}-\frac{2(C_fl_f-C_rl_r)}{mv^3_c}\tilde{\gamma}\nonumber\\
+& &+2\frac{C_f}{mv^2_c}\delta.
+\end{eqnarray}
+
+
+The reference value of $\tilde{k}$ can be designed by setting the steering angle $\delta$ as the input. The state equation from (3), the transfer function of k can be obtained as
+
+\begin{eqnarray}
+\small \frac{\tilde{k}(s)}{\delta(s)}&=&-\frac{2(C_f+C_r)}{mv^2_c}\frac{\tilde{\beta} (s)}{\delta(s)}-\frac{2(C_fl_f-C_rl_r)}{mv^3_c}\frac{\tilde{\gamma}(s)}{\delta(s)}\nonumber\\
+& &+2\frac{C_f}{mv^2_c}\nonumber\\
+&=&-\frac{2(C_f+C_r)}{mv^2_c}\frac{g_{f1} s +g_{f0}}{s^2 + a_1 s+a_2}\nonumber\\
+& &-\frac{2(C_fl_f-C_rl_r)}{mv^3_c}\frac{g_{b0}}{s^2 + a_1 s+a_2}\nonumber\\
+& &+2\frac{C_f}{mv^2_c}\label{referencelaw}
+\end{eqnarray}
+
+where $\frac{\beta(s)}{\delta(s)},\frac{\gamma(s)}{\delta(s)}$ is defined in (3).
+
+Equation (\ref{referencelaw}) is a model-based reference model for neutral steering. It should be noted that the reference law in (\ref{referencelaw}) has only input variance, $\delta$.
+The kinematical relation about parameter $\tilde{k}$ in (12) has advantage of measuring values. Instead, The equation (\ref{referencelaw}) is easy to use as the reference value because it has only one parameter.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{PI controller}
+In the reference model, the reference curvature parameter ($\tilde{k}$) given by
+the reference law.
+To make the curvature of driving path equal to that of the reference model,
+we apply the motor torque moment to real vehicle with the original steering angle $\delta_r$.
+
+  The designed PI control law for curvature parameter is defined as:
+\begin{eqnarray}
+\left\{ \begin{array}{l}
+e= \frac{(\tilde{\gamma}+\dot{\tilde{\beta}})}{v_c}-\frac{(\gamma+\dot{\beta})}{v_x}=\tilde{k}-k,\\
+N_z= K_pe+K_i\int_0^te(\tau)d\tau.
+\end{array} \right.
+\end{eqnarray}
+
+ The real value of curvature in a moment is not equal to the reference trajectory
+  because the longitudinal velocity is not a constant value.
+ The error terms of the PI controller is difference between reference $\tilde{k}$ and real $k$.
+ By setting the output as the motor torque moment, we can control the curvature in a moment to equal to the reference signal.
+
+\subsection{Active steering law}
+
+When the vehicle accelerates the speed with constant steering angle, the curvature of the path becomes larger because of the characteristic of understeer.
+In the case of acceleration, we must control the steering angel regarding the speed adaptively to maintain the curvature of the circular path.
+Recalling (\ref{deltalaw}), the relationship between steering angle and velocity at constant curvature can be derived [7].
+
+
+\begin{eqnarray}
+& &F_{yf}+F_{yr}=m\frac{{v_x}^2}{R},\nonumber\\
+& &F_{yf}l_f-F_{yr}l_r=0.
+\end{eqnarray}
+
+ where $F_{yf}$ is lateral force at front tire; $F_{yr}$ is lateral force at rear tire.
+The sum of lateral forces is equal to centrifugal force at steady state cornering. Also the sum of torque moment of vehicle is zero.
+Steering angle ($\delta$) is expressed tire slip angle and curvature
+\begin{eqnarray}
+\delta&=&\frac{L}{R}+\alpha_f-\alpha_r.
+\end{eqnarray}
+
+ where L is a distance between front and rear wheel axle. Substituting (4)(5)(6),
+ The curvature from steering angle can be derived as following equation.
+\begin{eqnarray}
+\frac{1}{R}=\frac{1}{l_f+l_r+\bigg{(}\frac{ml_rC_r-ml_fC_f}{2C_fC_r(l_f+l_r)}\bigg{)}{v_x}^2}|\delta| .\label{deltalaw}
+\end{eqnarray}
+
+Assuming $\frac{1}{R}=\frac{1}{\tilde{R}}=const$,
+\begin{eqnarray}
+\delta_v=\frac{l_f+l_r+\bigg{(}\frac{ml_rC_r-ml_fC_f}{2C_fC_r(l_f+l_r)}\bigg{)}{v_x}^2}{l_f+l_r+\bigg{(}\frac{ml_rC_r-ml_fC_f}{2C_fC_r(l_f+l_r)}\bigg{)}{v_c}^2}\delta_r. \label{activesteer}
+\end{eqnarray}
+
+where $\delta_v$ is a active steering angle,
+
+The active steering angle can be treated as the the feedforward system. Actually, without active steering law, we can control the vehicle to follow the neutral steer path.
+AT that case, the higher motor torque moment is needed to realize the control system. With active steering law, the EPS can help the vehicle to follow the reference path easily.
+It just act as the feedforward control system. If the system has error caused by the disturbance torque and parameter errors, motor torque feedback the disturbance by using the measured parameter '$k$'.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Simulation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ The simulations are carried out to verify the performance of the proposed system compared to the system which doesn't have DYC law for the curvature control.
+We compared the trajectory of the controlled vehicle with that of the non-controlled vehicle.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Table. 1 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{table}[!h]
+\renewcommand{\arraystretch}{1.3}
+\centering
+\caption{PARAMETERS OF DYC} \label{para}
+\begin{tabular}{ccc}\hline
+ Symbol&Meaning &Value \\\hline
+ $Cf$&Front tire stiffness &50000 \\ \hline
+ $Cr$&Rear tire stiffness &80000 \\ \hline
+ m&Vehicle mass&   400kg \\ \hline
+$l_f$ & Distance between COG and F.tire & 0.689 m\\ \hline
+$l_r$ & Distance between COG and R.tire  & 0.591 m\\ \hline
+%\vspace{-5mm}
+\end{tabular}
+\end{table}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Table. 1 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Active steering law effectiveness without motor torque moment}
+The EV is accelerated from 18km/h to 30km/h for 20 seconds.
+The velocity of the reference model is chosen as $v_c=18km/h$.(Fig. \ref{velocity2}, \ref{tra2}, \ref{k2}, \ref{activesteer2}).
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 6 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[!h]\centering
+\includegraphics [width=1\hsize]{velocity2.eps}
+\caption{Velocities of the vehicle.} \label{velocity2}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 6 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 7 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[!h]\centering
+\includegraphics [width=1\hsize]{tra2.eps}
+\caption{The trajectory with reference in case of active steer law applied and no control. (a) active steer law applied , (b) no control.} \label{tra2}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 7 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 7 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[!h]\centering
+\includegraphics [width=1\hsize]{k2.eps}
+\caption{The curvature parameter in case of active steer law applied and no control (a) active steer law applied , (b) no control.} \label{k2}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 7 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 7 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[!h]\centering
+\includegraphics [width=1\hsize]{activesteer2.eps}
+\caption{The active steering angle and reference steering angle} \label{activesteer2}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 7 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\subsection{DYC when the velocity changes without active steering law}
+
+The EV is accelerated from 18km/h to 30km/h for 20 seconds (Fig. \ref{velocity1}).
+The velocity of the reference model is chosen as $v_c=18km/h$.
+By using the reference law(\ref{referencelaw}), The reference curvature $\tilde{k}$ can be determined.
+that make the vehicle keep its trajectory with constant speed (Fig. \ref{tra1}).
+Initial position of the vehicle are (0,0).
+We can see that the vehicle's curvature with no control becomes larger as velocity becomes higher.(Fig. \ref{k1}, \ref{torquemoment1}).
+Kp=3; Ki=240.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 6 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[!h]\centering
+\includegraphics [width=1\hsize]{velocity1.eps}
+\caption{Velocities of the vehicle.} \label{velocity1}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 6 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 7 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[!h]\centering
+\includegraphics [width=1\hsize]{tra1.eps}
+\caption{The trajectory with reference in case of DYC control applied and no control. (a) motor torque applied , (b) no control.} \label{tra1}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 7 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 7 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[!h]\centering
+\includegraphics [width=1\hsize]{k1.eps}
+\caption{The curvature parameter in case of DYC control applied and no control (a) motor torque applied , (b) no control.} \label{k1}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 7 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 8 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[!h]\centering
+\includegraphics [width=1\hsize]{torquemoment1.eps}
+\caption{The motor torque moment in case of DYC control applied and no control} \label{torquemoment1}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 8 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\subsection{DYC when the disturbance torque moment applied}
+The EV is accelerated from 18km/h to 30km/h for 20 seconds (Fig. \ref{velocity3}).
+The velocity of the reference model is chosen as $v_c=18km/h$.
+Initial position of the vehicle are (0,0). When the vehicle turns the corner, the disturbance torque moment applies to the vehicle.
+Kp=3; Ki=240.(Fig. \ref{velocity3}, \ref{tra3}, \ref{k3}, \ref{torquemoment3}, \ref{disturbance3}).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 6 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[!h]\centering
+\includegraphics [width=5cm]{velocity1.eps}
+\caption{Velocities of the vehicle.} \label{velocity3}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 6 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 6 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[!h]\centering
+\includegraphics [width=5cm]{disturbance3.eps}
+\caption{The disturbance torque moment.} \label{disturbance3}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 6 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 7 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[!h]\centering
+\includegraphics [width=8cm]{tra3.eps}
+\caption{The trajectory with reference in case of DYC control applied and no control. (a) motor torque applied , (b) no control.} \label{tra3}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 7 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 7 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[!h]\centering
+\includegraphics [width=8cm]{k3.eps}
+\caption{The curvature parameter in case of DYC control applied and no control (a) motor torque applied , (b) no control.} \label{k3}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 7 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 8 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[!h]\centering
+\includegraphics [width=8cm]{torquemoment3.eps}
+\caption{The motor torque moment in case of DYC control applied} \label{torquemoment3}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fig. 8 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The DYC using the curvature parameter is proposed.
+The measurable parameter k is introduced to control the curvature. The PI control feedbacks the measured '$k$' so that the vehicle follows the neutral steer path.
+The active steering law is applied to the EPS. The active steering law's role is like the feedforward control to the vehicle. It contributes the vehicle to follow the reference path with small motor torque moment.
+
+We are going to do a experiment. By using a electric vehicle equipped with a IMU sensor, we can verify the DYC algorithm for neutral steering.
+
+\begin{thebibliography}{10}
+\bibitem{Hor1}
+Y. Hori, "Vehicle Driven by Electricity and Control. REsearch on Four-Wheel-Motord 'UOT Electric March II'",
+in \textit{IEEE Trans. on Industrial Electronics, vol.} 51, no. 5, pp. 954 - 962, 2004.
+
+\bibitem{Hor2}
+S. Sakai, H. Sado, and Y. Hori, "MOtion control in an Electric Vehicle with 4-independently Driven In-Wheel Motors",
+in \textit{IEEE Trans. on Mechatronics, vol.} 4, no. 1, pp.  9 - 16, 1999.
+
+\bibitem{Fuji}
+H. Fujimoto, T. Saito, and T. Noguchi, "Motion Stabilization control of Electric Vehicle under Snowy conditions Based on Yaw-Moment Observer",
+in \textit{Proc. 8th IEEE International Workshop on Advanced Motion Control(AMC'04)}, pp 35-40,2004.
+
+\bibitem{Oka}
+H. Okjima, S.Yonaha, N. Matunaga and S. Kawaji, "Direct Yaw-Moment Control Method for Electric Vehicles to Follow the Desired Path by Driver",
+in \textit{Proceedings of SICE Annual conference}, pp 642 - 647, 2010.
+
+\bibitem{fuku}
+N. Fukushima, "DYC control for Turning Vehicle over Critical Range : 2nd Report, Application to Rear Ensrine Rear Wheel Drive Vehicle",
+in \textit{Japan Society of Mechanical Engineers}, pp 1583 - 1590, 2005.
+
+\bibitem{Raja}
+R. Rajamani, "Vehicle Dynamics and Control",
+in \textit{Springer}, 2012.
+
+\bibitem{John}
+J. M. Lee, "Riemannian Maniforlds : An Introduction to Curvature",
+in \textit{Springer}, 1997.
+
+
+\end{thebibliography}
+
+
+
+% that's all folks
+\end{document}

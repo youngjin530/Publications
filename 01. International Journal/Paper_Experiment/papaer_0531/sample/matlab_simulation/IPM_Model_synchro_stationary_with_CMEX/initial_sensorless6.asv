@@ -1,0 +1,66 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%  Motor Parameters   %%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+P=6;                 %poloe number
+Rs=0.006;             %stator resistance [ohm]
+Lc=0.00032; % 2/3*L_ss + L_ls
+L2=0.000093;
+Lds=Lc-3/2*L2;
+Lqs=Lc+3/2*L2; 
+Vsmax=240/sqrt(3);
+Ismax= 100;                        %maximum stator current Ismax = 2 * Irate [A]
+per_phase_magnetic_flux=0.093;    %per phase magnetic flux [Wb]
+phi=per_phase_magnetic_flux;
+Max_Back_EMF= Vsmax - Rs*Ismax %[V]
+Viscous=0.01       %Viscous B
+Inertia=0.01      %Inertia J [Kg*m^2]
+Vom=Vsmax -Rs*Ismax %[V]
+%Vom_dual=Vom*sqrt(2)
+%Vom=Vsmax_dual-Rs*Ismax %[V]
+%w_infinit=-per_phase_magnetic_flux/Lds
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%             Speeed Controller              %%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Ts_Speed_Controller=0.01%0.00001    %0.0001%speed controller sampling time [sec]
+Kp_Speed_Controller=8.3    %for single0.1%speed dual 1 controller proportional gain     %test 0.2
+Ki_Speed_Controller=30 %0.0002   %for single0.0002 dual 0.0002%speed controller integral gain            0.00005
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%             Current Controller1              %%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Kp_Current_Controller1=5        %1.0695 %current controller proportional gain           %test
+Ki_Current_Controller1=350     %350 %current controller integral gain
+Lower_saturation_limit_Current_Controller1=-1.5*Vsmax    %Vdse_ref Lower saturation limit in Current Controller
+Upper_saturation_limit_Current_Controller1=1.5*Vsmax      %Vdse_ref Upper saturation limit in Current Controller
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%             Current Controller2              %%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Kp_Current_Controller2=5        %current controller proportional gain           %test
+Ki_Current_Controller2=350       %current controller integral gain
+Lower_saturation_limit_Current_Controller2=-1.5*Vsmax    %Vdse_ref Lower saturation limit in Current Controller
+Upper_saturation_limit_Current_Controller2=1.5*Vsmax      %Vdse_ref Upper saturation limit in Current Controller
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%        Simulation Parameters            %%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Speed_Command=1000                 %speed command [rpm]
+Speed_Command_start_time=0.0       %speed command start time [sec]
+Initial_Load_Torque=0.0               %initial load torque [Nm]
+Load_Torque=10.0                      %load torque TL [Nm]
+Load_Torque_start_time=0.3            %load torque start time [sec]
+Limit_data_points_to_last=900000      %output data limit points to last
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%                    W_base                  %%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Ids_max = (per_phase_magnetic_flux - sqrt(per_phase_magnetic_flux^2 + 8*(Lqs -Lds)^2*Ismax^2)) / (4*(Lqs-Lds))
+%Iqs_max = sqrt(Ismax^2 - Ids_max^2)
+%a = (Lqs*Iqs_max)^2 + (Lds*Ids_max)^2 + per_phase_magnetic_flux^2 + 2*Lds*per_phase_magnetic_flux*Ids_max
+%b = 2*(Lds-Lqs)*Rs*Ids_max*Iqs_max*0 + 2*Rs*per_phase_magnetic_flux*Iqs_max*0
+%c = Rs^2*(Ids_max^2 + Iqs_max^2)*0 - Vom^2
+%c_dual = Rs^2*(Ids_max^2 + Iqs_max^2)*0 - Vom_dual^2
+%W_base = (-b+sqrt(b^2-4*a*c)) / (2*a)     %[rad/sec]
+%W_base_rpm =(2/P)*W_base* 60 / (2*pi)

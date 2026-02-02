@@ -1,0 +1,734 @@
+\documentclass[12pt,onecolumn,draftclsnofoot]{IEEEtran}
+%\documentclass[journal]{ieeetran}
+
+\usepackage[dvips]{graphicx}                                  % Graphic viewer
+%\usepackage{graphicx}
+\usepackage{cuted,flushend}
+\usepackage{latexsym}
+\usepackage{midfloat}
+\usepackage{multicol}
+\usepackage{amssymb}
+\usepackage{color}
+\usepackage{amsmath}
+\usepackage{subfigure,url,verbatim}
+\usepackage{cite}
+\usepackage{psfrag}
+\usepackage{stfloats}
+\usepackage{array}
+\usepackage{mdwmath}
+\usepackage{mdwtab}
+\usepackage{eqparbox}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% paper title
+\title{Constant Current Charging Method of Open-end Winding IPMSM with Inverter-Rectifier Topology}
+\author{Jinseok Hong, and Kwanghee Nam\\
+\normalsize Dept. of EE, POSTECH\\
+Hyoja San-31, Pohang 790-784, Republic of Korea.\\
+Tel: (82)54-279-2218, Fax: (82)54-279-5629,\\
+E-mail: kwnam@postech.ac.kr}
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{abstract}
+...
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\vspace{5mm}
+%{\it Index terms}: Dual inverter, unity power factor (UPF), battery charging,
+%open-end winding machine, interior permanent magnet synchronous motor (IPMSM),
+%electric vehicle (EV). \vskip 0.5cm
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+...
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Inverter-Rectifier Topology for High Power EV Charger}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In the dual inverter topology for EV application,
+when a gate driver of one inverter is in fault situation
+switching operation of the fault inverter is not available.
+It means that the dual inverter topology is changed to the inverter-rectifier topology
+as shown in Fig.~\ref{Dual_Rect}.
+In the inverter-rectifier topology, the inverter should not only control the motor current,
+but also needs to charge a battery connected to the rectifier.
+For example, in the Integrated Starter Generator (ISG) system
+which utilized two battery system such as 48V battery and 14V battery,
+14V battery supply the electric power to an electrical subsystem in a vehicle.
+
+%------------------------------------------------------------------------------%
+\begin{figure}
+\centering
+\includegraphics [width=5.5in]{Inv_Rec_Topology}
+\caption{Open-end Winding PMSM with Inverter-Rectifier Topology.}
+\label{Dual_Rect}
+\end{figure}
+%------------------------------------------------------------------------------%
+
+A typical motor current control method, which produces a sinusoidal current waveform,
+can be utilized for charging the battery connected to the rectifier
+in the the inverter-rectifier topology.
+However, this method make a sufficient charing current ripple in the battery
+because a sinusoidal charging current is rectified by a diode,
+and this charging current ripple is harmful to a battery life time.
+
+A trapezoidal current control is one method to charge with constant current to battery
+in the inverter-rectifier topology.
+Though it contains a huge harmonic component in the motor current
+and is difficult to make a current reference in the synchronous reference frame,
+the battery charging current is kept constant.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Sinusoidal Current Control}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%------------------------------------------------------------------------------%
+\begin{figure}
+\centering
+\includegraphics [width=5.5in]{Dual_Rect_Con_Block}
+\caption{Conventional control block diagram for the inverter-rectifier topology.}
+\label{Con_Block_Con}
+\end{figure}
+%------------------------------------------------------------------------------%
+
+A general control block diagram for the inverter-rectifier topology is shown in
+Fig.~\ref{Con_Block_Con}.
+With this control method, a constant current charging is possible at a standstill
+because the motor phase current can be constant.
+However, the motor phase current should be sinusoidal
+due to the constant current control in the synchronous $dq$-axes frame
+when motor is running.
+Fig.~\ref{Conv_Con1} and \ref{Conv_Con2} show the simulation results
+when motor is running at 20Hz in electrical frequency,
+and the current references in $dq$-axes are $i_d^*=-100A$ and $i_q^*=0A$
+to charge the battery.
+As shown in Fig.~\ref{Conv_Con1}(a), the motor phase currents are sinusoidal,
+then the battery charging current has a significant current ripple in Fig.~\ref{Conv_Con1}(b).
+
+%----------------------------      Figure Apen   --------------------------------
+\begin{figure}[]
+\centering
+\subfigure[]{\includegraphics[width=2.8in]{Cur_phase_con}}
+\subfigure[]{\includegraphics[width=2.8in]{Cur_bat2_con}}
+\caption{Current waveform with a sinusoidal current control method:
+(a) 3-phase current of the motor, $i_{as}$, $i_{bs}$, and $i_{cs}$;
+(b) Battery~2 charging current.}
+\label{Conv_Con1}
+\end{figure}
+%-----------------------------------------------------------------------------
+
+%----------------------------      Figure Apen   --------------------------------
+\begin{figure}[]
+\centering
+\subfigure[]{\includegraphics[width=2.8in]{Cur_IdIq_con}}
+\subfigure[]{\includegraphics[width=2.5in]{Cur_XY_con}}
+\caption{Current waveform with a sinusoidal current control method:
+(a) $dq$-axes current in the synchronous reference frame;
+(b) current trajectory in the stationary reference frame.}
+\label{Conv_Con2}
+\end{figure}
+%-----------------------------------------------------------------------------
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Trapezoidal Current Control}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+As mentioned previous section,
+the sinusoidal current control causes a significant current ripple in the battery.
+A trapezoidal current control is one method to make a constant charging current.
+If the motor phase current shape is a trapezoidal,
+the charging current rectified by diodes can be constant without ripple.
+Though it is difficult to make a current reference
+in the synchronous reference frame for the current control,
+the current reference for trapezoidal can be generated by using a look-up table or
+an analytic method from Fourier series.
+
+%------------------------------------------------------------------------------%
+\begin{figure}
+\centering
+\includegraphics [width=3.5in]{Trapeziodal}
+\caption{A trapezoidal waveform.}
+\label{Trape}
+\end{figure}
+%------------------------------------------------------------------------------%
+
+Fig.~\ref{Trape} shows a trapezoidal waveform for the motor phase current.
+Since the motor normally has 3-phase stator winding,
+a flat region of the waveform would be $\pi/3$ in a half period.
+Then a trapezoidal function shown in Fig.~\ref{Trape} can be defined as follows :
+
+\begin{equation}
+f_{trap}(\theta) = \left \{
+\begin{array}{l c c}
+-A_m(3+{3\theta\over \pi})& if & -\pi \leq \theta < {-2\pi\over 3} \\
+-A_m& if&{-2\pi\over 3} \leq \theta < {-\pi\over 3} \\
+A_m({3\theta\over \pi})& if& {-\pi\over 3} \leq \theta < {\pi\over 3} \\
+A_m& if& {\pi\over 3} \leq \theta < {2\pi\over 3} \\
+A_m(3-{3\theta\over \pi})& if& {2\pi\over 3}  \leq \theta < \pi
+\end{array}
+\right.
+\end{equation}
+
+For the look-up table method, $abc$-phase current references are determined as
+\begin{eqnarray}
+i_{as}^{trap} &=& f_{trap}(\theta) ,\\
+i_{bs}^{trap} &=& f_{trap}(\theta-{2\pi\over 3}) ,\\
+i_{cs}^{trap} &=& f_{trap}(\theta-{4\pi\over 3}),
+\end{eqnarray}
+where $\theta$ is a rotor position of the motor.
+Then, with these phase current references,
+the current reference in the synchronous $dq$ frame can be obtained after $abc$ to $DQ$ transformation
+as shown in Fig.~\ref{Trape_ref}.
+It should be noted that the $dq$ current reference in synchronous frame is not a constant.
+Therefore, the control bandwidth of the current controller should be high.
+
+%------------------------------------------------------------------------------%
+\begin{figure}
+\centering
+\includegraphics [width=5.5in]{Trap_Refer}
+\caption{Current reference for trapezoidal.}
+\label{Trape_ref}
+\end{figure}
+%------------------------------------------------------------------------------%
+
+Fig.~\ref{trape1} and \ref{trape2} show the simulation results with a trapezoidal current control
+when motor is running at 20Hz in electrical frequency,
+and the current references in $dq$-axes are $i_d^*=-100A$ and $i_q^*=0A$
+to charge the battery.
+As shown in Fig.~\ref{trape1}(a), the motor phase currents are a trapezoidal,
+then the battery charging current is kept constant shown in Fig.~\ref{trape1}(b).
+It should be noted that the current trajectory in the stationary $dq$-frame is a hexagon
+as shown in Fig.~\ref{trape2}(b).
+
+%----------------------------      Figure Apen   --------------------------------
+\begin{figure}[]
+\centering
+\subfigure[]{\includegraphics[width=2.8in]{Cur_phase_Trap_M}}
+\subfigure[]{\includegraphics[width=2.8in]{Cur_bat2_Trap_M}}
+\caption{Current waveform with a trapezoidal current control method:
+(a) 3-phase current of the motor, $i_{as}$, $i_{bs}$, and $i_{cs}$;
+(b) Battery~2 charging current.}
+\label{trape1}
+\end{figure}
+%-----------------------------------------------------------------------------
+
+%----------------------------      Figure Apen   --------------------------------
+\begin{figure}[]
+\centering
+\subfigure[]{\includegraphics[width=2.8in]{Cur_IdIq_Trap_M}}
+\subfigure[]{\includegraphics[width=2.5in]{Cur_XY_Trap_M}}
+\caption{Current waveform with a trapezoidal current control method:
+(a) $dq$-axes current in the synchronous reference frame;
+(b) current trajectory in the stationary reference frame.}
+\label{trape2}
+\end{figure}
+%-----------------------------------------------------------------------------
+
+For the analytic method to generate the trapezoidal current,
+it can be derived from the Fourier series expansion.
+Since the trapezoidal waveform shown in Fig.~\ref{Trape} is odd function,
+Fourier coefficients, $a_n$ and $b_n$ are determined as follows:
+\begin{eqnarray}
+\nonumber
+a_n &=& 0 ,\\
+\nonumber
+b_n &=& {2A_m\over \pi} \left [ \int^{\pi\over 3}_{0}{ {3\theta\over\pi}\sin{(n\theta)}~d\theta}
+ +  \int^{2\pi\over 3}_{\pi\over 3}{\sin{(n\theta)}~d\theta} \right.\\
+ &&~~~~~~~~\left. + \int^{\pi}_{2\pi\over 3}{ \left (3- {3\theta\over\pi}\right )\sin{(n\theta)}~d\theta} \right ], n=1,2,3,\cdots
+\end{eqnarray}
+
+And solving the integral for obtaining the coefficient $b_n$, it is calculated as
+\begin{eqnarray}
+\nonumber
+b_n &=& {6A_m\over \pi^2} \left [ {\sin{(n{\pi\over 3})}+\sin{(n{2\pi\over 3})}\over n^2} \right ], n=1,2,3,\cdots
+\end{eqnarray}
+
+Then, the trapezoidal waveform presented as a Fourier series is obtained as
+\begin{equation}
+f_{trap}(\theta) = {A_m6\sqrt{3}\over \pi^2}\left ( \sin{\theta} - {\sin{5\theta}\over 5^2}
++ {\sin{7\theta}\over 7^2} - {\sin{11\theta}\over 11^2} + {\sin{13\theta}\over 13^2} \cdots\right ).
+\label{eq_trap}
+\end{equation}
+From (\ref{eq_trap}), $abc$-phase current references with cosine function are represented as
+\begin{eqnarray}
+i_{as}^{trap} &=&
+{A_m6\sqrt{3}\over \pi^2}\left [ \cos{\theta} - {\cos{5\theta}\over 5^2}
+- {\cos{7\theta}\over 7^2} + {\cos{11\theta}\over 11^2} + {\cos{13\theta}\over 13^2} \cdots\right ],\\
+\nonumber
+i_{bs}^{trap} &=&
+{A_m6\sqrt{3}\over \pi^2}\left [ \cos{(\theta-{2\pi\over 3})} - {\cos{5(\theta-{2\pi\over 3})}\over 5^2}
+- {\cos{7(\theta-{2\pi\over 3})}\over 7^2} \right.\\
+&&~~~~~~~~~~~~~~\left. + {\cos{11(\theta-{2\pi\over 3})}\over 11^2}
++ {\cos{13(\theta-{2\pi\over 3})}\over 13^2} \cdots\right ],\\
+\nonumber
+i_{cs}^{trap} &=&
+{A_m6\sqrt{3}\over \pi^2}\left [ \cos{(\theta-{4\pi\over 3})} - {\cos{5(\theta-{4\pi\over 3})}\over 5^2}
+- {\cos{7(\theta-{4\pi\over 3})}\over 7^2} \right.\\
+&& ~~~~~~~~~~~~~~\left.+ {\cos{11(\theta-{4\pi\over 3})}\over 11^2}
++ {\cos{13(\theta-{4\pi\over 3})}\over 13^2} \cdots\right ],
+\end{eqnarray}
+
+Transform into the stationary reference frame, it is obtained as
+
+\begin{eqnarray}
+i_{dq}^{s,trap} &=& {6A_m\over \pi^2} \left [ e^{j\theta} - {e^{-j5\theta}\over 5^2}
+- {e^{j7\theta}\over 7^2} + {e^{-j11\theta}\over 11^2} + {e^{13\theta}\over 13^2} \cdots\right ],
+\end{eqnarray}
+
+%------------------------------------------------------------------------------%
+\begin{figure}
+\centering
+\includegraphics [width=5.5in]{Con_Block_prop}
+\caption{Control block diagram for the inverter-rectifier topology with a trapezoidal current control.}
+\label{Con_Block_prop}
+\end{figure}
+%------------------------------------------------------------------------------%
+
+After $abc$ to $DQ$ transformation,
+the current reference in the synchronous $dq$ frame can be obtained as below,
+\begin{equation}
+\left [
+\begin{matrix}
+i_d^{trap}\\
+i_q^{trap}
+\end{matrix}
+\right ]
+ = {6A_m\sqrt{3}\over \pi^2} \left [
+ \begin{matrix}
+ 1 - \left ( {1\over 5^2} + {1\over 7^2}\right )\cos{6\theta}
+ +\left ( {1\over 11^2} + {1\over 13^2}\right )\cos{12\theta}\cdots\\
+ \left ( {1\over 5^2} - {1\over 7^2}\right )\sin{6\theta}
+ -\left ( {1\over 11^2} - {1\over 13^2}\right )\sin{12\theta}\cdots
+ \end{matrix} \right ].
+\end{equation}
+It should be noted that infinite order of $\sin$ and $\cos$ functions are needed to
+make a perfect trapezoidal waveform.
+However, it is not easy to implement in an actual digitally controlled motor drive system.
+Thus, an appropriate order selection of $\sin$ and $\cos$ functions are needed.
+
+\begin{eqnarray}
+i_{dq,norm}^{s,trap} &=& {6A_m\over \pi^2} \left [ e^{j(\theta+\beta)} - {e^{-j5(\theta+\beta)}\over 5^2}
+- {e^{j7(\theta+\beta)}\over 7^2} + {e^{-j11(\theta+\beta)}\over 11^2} + {e^{13(\theta+\beta)}\over 13^2}
+\cdots\right ],
+\end{eqnarray}
+
+\begin{eqnarray}
+\left [
+\begin{matrix}
+i_{d,norm}^{trap}\\
+i_{q,norm}^{trap}
+\end{matrix}
+\right ]
+&=& {6A_m\sqrt{3}\over \pi^2} \left \{
+ \left [
+\begin{matrix}
+\cos{\beta}\\
+\sin{\beta}
+\end{matrix}
+\right ]
+ -{1\over 5^2}
+  \left [
+\begin{matrix}
+\cos{5\beta}\cos{6\theta} - \sin{5\beta}\sin{6\theta}\\
+-\sin{5\beta}\cos{6\theta} - \cos{5\beta}\sin{6\theta}
+\end{matrix}
+\right ]\right. \\
+\nonumber
+&&\left.
+~~ -{1\over 7^2}
+  \left [
+\begin{matrix}
+\cos{7\beta}\cos{6\theta} - \sin{7\beta}\sin{6\theta}\\
+\sin{7\beta}\cos{6\theta} + \cos{7\beta}\sin{6\theta}
+\end{matrix}
+\right ]
+  +{1\over 11^2}
+  \left [
+\begin{matrix}
+\cos{11\beta}\cos{12\theta} - \sin{11\beta}\sin{12\theta}\\
+-\sin{11\beta}\cos{12\theta} - \cos{11\beta}\sin{12\theta}
+\end{matrix}
+\right ]\right. \\
+\nonumber
+&&\left.
+  ~~~~+{1\over 13^2}
+  \left [
+\begin{matrix}
+\cos{13\beta}\cos{12\theta} - \sin{13\beta}\sin{12\theta}\\
+\sin{5\beta}\cos{6\theta} + \cos{13\beta}\sin{12\theta}
+\end{matrix}
+\right ]  \cdots
+ \right \} .
+\end{eqnarray}
+
+A control block diagram for the inverter-rectifier topology
+with the trapezoidal current control is shown in Fig.~\ref{Con_Block_prop}.
+
+Fig.~\ref{trape3} and \ref{trape4} show the simulation results
+with a trapezoidal current control using the analytic current reference generator
+when motor is running at 20Hz in electrical frequency
+and operating conditions are same as previous simulation.
+In this simulation, we utilized the 13th order of $\sin$ and $\cos$ functions.
+
+As shown in the simulation results, the performance of the analytic control method is
+nearly same compared to the look-up table method.
+But, it has a little more ripple in the battery charging current
+because we utilized only the 13th order.
+
+
+%----------------------------      Figure Apen   --------------------------------
+\begin{figure}[]
+\centering
+\subfigure[]{\includegraphics[width=2.8in]{Cur_phase_Trap_A}}
+\subfigure[]{\includegraphics[width=2.8in]{Cur_bat2_Trap_A}}
+\caption{Current waveform with a trapezoidal current control using analytic method:
+(a) 3-phase current of the motor, $i_{as}$, $i_{bs}$, and $i_{cs}$;
+(b) Battery~2 charging current.}
+\label{trape3}
+\end{figure}
+%-----------------------------------------------------------------------------
+
+%----------------------------      Figure Apen   --------------------------------
+\begin{figure}[]
+\centering
+\subfigure[]{\includegraphics[width=2.8in]{Cur_IdIq_Trap_A}}
+\subfigure[]{\includegraphics[width=2.5in]{Cur_XY_Trap_A}}
+\caption{Current waveform with a trapezoidal current control using analytic method:
+(a) $dq$-axes current in the synchronous reference frame;
+(b) current trajectory in the stationary reference frame.}
+\label{trape4}
+\end{figure}
+%-----------------------------------------------------------------------------
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Experimental Results}\label{sec-exp}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%-----------------------------------------------------------------------------
+\begin{figure}[]
+\centering
+\includegraphics [width=14cm]{Experimental_setup}
+\caption{Photos of the experimental setup:
+(a) Dynamo test bench, and
+(b) 17kW open-end winding IPMSM for the test.}
+\label{Exp_Setup}
+\end{figure}
+%-----------------------------------------------------------------------------
+
+Fig.~\ref{Exp_Setup} shows the experimental environments with
+a specially manufactured test motor having open-ended stator winding.
+A dynamo test bench shown in Fig.~\ref{Exp_Setup}(a) was constructed with
+a 10~kW induction motor for the load motor governed the shaft speed,
+and a 17~kW open-end winding IPMSM for the test motor controlled the shaft torque.
+The shafts of the two motors were connected via a coupler and a torque sensor.
+The specifications of the test motor shown in Fig.~\ref{Exp_Setup}(b)
+are listed in Table~\ref{para_tb}.
+A battery pack, which was constructed with 4 Calcium MF 12~V batteries (lead-acid)
+by connecting them serially, was utilized for the DC-source connected to the inverter.
+A single 12~V battery was used for the other DC-source connected to the rectifier.
+The maximum charging current for the battery was set to 30~A for a safety.
+
+\begin{table}[]
+\begin{center}
+\caption{Motor parameters} \label{para_tb}
+{\scriptsize
+\begin{tabular}{|l|l||l|l|}
+\hline
+Variable & Value &
+Variable & Value \\
+\hline
+Type & IPMSM &
+Permanent mag. & Nd-Fe-B (N39UH)\\
+Number of poles & 8 &
+Maximum torque & 77~Nm  \\
+Maximum power & 17.8~kW &
+Maximum current & 223~A (rms) \\
+Back EMF constant & 0.02156~Wb&
+Stator coil resistance & 8~m$\Omega$ \\
+\hline
+\end{tabular}
+}
+\end{center}
+\end{table}
+
+%-----------------------------------------------------------------------------
+\begin{figure}[]
+\centering
+\includegraphics [width=3.5in]{Exp_result_conv_1}
+\caption{Experimental results with a sinusoidal current control
+when motor is running at 20~Hz in electrical frequency (300 rpm):
+(a) Battery~2 charging current, $I_{bat2}$, amplitude of inverter voltage,
+$V_s(=\sqrt{v_d^2+v_q^2})$, and motor phase currents, $i_{as}$, $i_{bs}$ ;
+(b) a harmonic analysis of Battery~2 charging current, $I_{bat2}$.}
+\label{Exp_sin_1}
+\end{figure}
+%-----------------------------------------------------------------------------
+
+
+
+%-----------------------------------------------------------------------------
+\begin{figure}[]
+\centering
+\includegraphics [width=3.5in]{Exp_result_conv_2}
+\caption{Experimental results with a sinusoidal current control
+when motor is running at 20~Hz in electrical frequency (300 rpm):
+(a) $dq$-axes current in the synchronous reference frame;
+(b) $dq$-axes current in the stationary reference frame;
+(c) current trajectory in the stationary reference frame.}
+\label{Exp_sin_2}
+\end{figure}
+%-----------------------------------------------------------------------------
+
+%-----------------------------------------------------------------------------
+\begin{figure}[]
+\centering
+\includegraphics [width=3.5in]{Exp_result_Trap_1}
+\caption{Experimental results with a trapezoidal current control
+when motor is running at 20~Hz in electrical frequency (300 rpm):
+(a) Battery~2 charging current, $I_{bat2}$, amplitude of inverter voltage,
+$V_s(=\sqrt{v_d^2+v_q^2})$, and motor phase currents, $i_{as}$, $i_{bs}$ ;
+(b) a harmonic analysis of Battery~2 charging current, $I_{bat2}$.}
+\label{Exp_trape_1}
+\end{figure}
+%-----------------------------------------------------------------------------
+
+%-----------------------------------------------------------------------------
+\begin{figure}[]
+\centering
+\includegraphics [width=3.5in]{Exp_result_Trap_2}
+\caption{Experimental results with a trapezoidal current control
+when motor is running at 20~Hz in electrical frequency (300 rpm):
+(a) $dq$-axes current in the synchronous reference frame;
+(b) $dq$-axes current in the stationary reference frame;
+(c) current trajectory in the stationary reference frame.}
+\label{Exp_trape_2}
+\end{figure}
+%-----------------------------------------------------------------------------
+
+%-----------------------------------------------------------------------------
+\begin{figure}[]
+\centering
+\includegraphics [width=3.5in]{Exp_result_Trap_Load}
+\caption{Experimental results with a trapezoidal current control
+when motor is running at 600 rpm and 5~Nm load:
+(a) Battery~2 charging current, $I_{bat2}$, and motor phase current, $i_{as}$;
+(b) $dq$-axes current in the synchronous reference frame.}
+\label{Exp_trape_load}
+\end{figure}
+%-----------------------------------------------------------------------------
+
+...
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Concluding Remarks}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+....
+
+
+\begin{thebibliography}{}
+
+\bibitem{Peng}
+F. Z. Peng,
+``Z-source inverter,''
+IEEE Trans. Ind. Appl., vol. 39, no. 2, pp. 504-510, Mar./Apr. 2003.
+
+\bibitem{Stemmler}
+H. Stemmler and P. Guggenbach,
+``Configurations of high-power voltage source inverter drives,''
+in 5th European Conference on Power Electronics and Applications (EPE),
+1993, vol. 5, pp. 7-14.
+
+\bibitem{Stemmler1}
+H. Stemmler,
+``High-power industrial drives,''
+ Proceedings of the IEEE, vol. 82, no. 8, pp. 1266-1286, 1994.
+
+\bibitem{Kawabata}
+T. Kawabata, E. C. Ejiogu, Y. Kawabata, and K. Nishiyama,
+``New open-winding configurations for high power inverters,''
+in Conf. Rec. IEEE ISIE, 1997, vol. 2, pp. 457-462.
+
+\bibitem{Kawabata1}
+Y. Kawabata, M. Nasu, T. Nomoto, E. C. Ejiogu, and T. Kawabata,
+``High efficiency and low acoustic noise drive system using open-winding
+AC motor and two space-vector-modulated inverters,''
+IEEE Trans. Ind. Electron., vol. 49, no. 4, pp. 783-789, Aug. 2002.
+
+\bibitem{Corzine}
+K. A. Corzine, S. D. Sudhoff, and C. A. Whitcomb,
+``Performance characteristics of a cascaded two-level converter,''
+IEEE Trans. on Energy Conversion, vol. 14, no. 3, pp. 433-439, Sept. 1999.
+
+\bibitem{Welchko1}
+B. A. Welchko, and J. M. Nagashima,
+``The Influence of Topology Selection on the Design
+of EV/HEV Propulsion Systems,''
+IEEE Power Electron. Letter, vol. 1, no. 2, pp. 36-40, June 2003.
+
+\bibitem{Kim}
+J. Kim, J. Jung, and K. Nam,
+``Dual-inverter control strategy for high-speed operation of EV induction motors,''
+IEEE Trans. on Industrial Electronics, vol. 51, no. 2, pp. 312-320, Apr. 2004.
+
+\bibitem{Ewanchuk}
+J. Ewanchuk, J. Salmon, and C. Chapelsky,
+``A Method for Supply Voltage Boosting in an
+Open-Ended Induction Machine Using a Dual
+Inverter System With a Floating Capacitor Bridge,''
+IEEE Trans. Power Electron., vol. 28, no. 3, pp. 1348-1356, Mar. 2013.
+
+\bibitem{Park}
+J. S. Park and K. Nam,
+``Dual inverter strategy for high speed operation of HEV permanent magnet synchronous motor,''
+in Proc. IEEE Ind. Appl. Conf., Oct. 2006, no. 1, pp. 488-494.
+
+\bibitem{Lipo}
+D. Pan, F. Liang, Y. Wang, and T. A. Lipo,
+``Extention of the Operating Region of an IPM Motor Utilizing Series compensation,''
+in Proc. Energy Conversion Congress and Exposition, 2012 IEEE, Sept. 2012, pp. 823-830.
+
+\bibitem{Lee}
+Y. Lee, and J. I. Ha,
+``Power enhancement of dual Inverter for openend
+permanent magnet synchronous motor,''
+in Proc. IEEE Appl. Power Electron. Conf. Expo., Mar. 2013, pp. 1545-1551.
+
+\bibitem{Ha}
+Y. Lee, and J. I. Ha,
+``Six Step Phase Modulation of Dual Inverter for Openend
+Permanent Magnet Synchronous Motor,''
+in Proc. Engergy Conversion Congress and Exposition, 2013 IEEE, Sept. 2013, pp. 3874-3879.
+
+\bibitem{Rossi}
+C. Rossi, G. Grandi, and P. Corbelli,
+``Series hybrid powertrain based on the dual two-level inverter,''
+in Proc. Optimization of Electrical and Electronic Equipment OPTIM,
+Brasov, Romania, 2008, pp. 277-286.
+
+\bibitem{Rossi1}
+C. Rossi, G. Grandi, P. Corbelli, and D. Casadei,
+``Generation system for
+series hybrid powertrain based on dual two-level inverter,''
+in Proc. European Power Electronics and Applications Conf. EPE,
+Barcelona, Spain, 2009.
+
+\bibitem{Welchko}
+B. A. Welchko,
+``A double-ended inverter system for the combined propulsion and energy management functions in hybrid vehicles with energy storage,''
+in Proc. IEEE IECON, Raleigh, NC, Nov. 6-10, 2005, pp. 1401-1406.
+
+\bibitem{Kwak}
+M. S. Kwak and S. K. Sul,
+``Flux weakening control of an open winding machine with isolated dual inverters,''
+in Proc. Industry Applicat. Conf., 2007, pp. 251-255.
+
+\bibitem{Somasekhar}
+V. T. Somasekhar, K. Gopakumar, A. Pittet and V.T. Ranganathan,
+``PWM inverter switching strategy for a dual two-level inverter
+fed open-end winding induction motor drive with a switched neutral,''
+IEE Proc., Electr. Power Appl., 2002, 149, pp. 152-160
+
+\bibitem{Somasekhar1}
+V. T. Somasekhar, M.R. Baiju, and K. Gopakumar,
+``Dual two level inverter scheme for an open-end winding induction motor drive with a single DC power supply and improved DC bus utilization,''
+Proc. Inst. Electr. Eng. Electr. Power Appl., vol. 151, no. 2, pp. 230-238, Mar. 2004.
+
+\bibitem{Shivakumar}
+E. G. Shivakumar, K. Gopakumar, S. K. Sinha, A. Pittet, and V. T. Ranganathan,
+``Space vector PWM control of dual inverter fed
+open-end winding induction motor drive,''
+IEEE-APEC-2000, pp. 394-404.
+
+\bibitem{Oleschuk}
+V. Oleschuk, F. Profumo, G. Griva, R. Bojoi, and A.M. Stankovic,
+``Analysis and Comparison of Basic Schemes of Synchronized PWM
+for Dual Inverter-Fed Drives,''
+in Proc. of the 2006 IEEE Int'l Symp. on Ind. Electr., pp. 2455-2461.
+
+\bibitem{Kalaiselvi}
+J.Kalaiselvi and S.Srinivas,
+``Hybrid PWMs for shaft voltage reduction
+in a dual inverter fed induction motor drive''
+in Conf. IEEE Industrial Technology (ICIT), Feb. 2013, pp. 539-544.
+
+\bibitem{Grandi}
+G. Grandi, and D. Ostojic,
+``Dual inverter space vector modulation with power balancing capability,''
+in Proc. IEEE Reg. 8 Conf. EUROCON'09. St. Petersburg (RUS), May 18-23 2009,
+pp. 721-728.
+
+\bibitem{Baiju}
+M. R. Baiju, K. K. Mohapatra, R. S. Kanchan, and K. Gopakumar,
+``A dual two-level inverter scheme with common mode voltage elimination
+for an induction motor drive,''
+IEEE Trans. Power Electron., vol. 19, no. 3, pp. 794-805, May 2004.
+
+\bibitem{Somasekhar2}
+V. T. Somasekhar, S. Srinivas, and K. K. Kumar,
+``Effect of Zero-Vector Placement in a Dual-Inverter Fed Open-End Winding
+Induction-Motor Drive With a Decoupled Space-Vector PWM Strategy,''
+IEEE Trans. on Industry Applications, vol. 55, no. 6, pp. 2497-2505, June 2008.
+
+\bibitem{Casadei}
+D. Casadei, G. Grandi, A. Lega, C. Rossi, and L. Zarri,
+``Switching technique for dual-two level inverter supplied
+by two separate sources,''
+in Proc. IEEE Applied Power Elec. Conf. APEC, Anaheim, CA, 2007,
+pp. 1522-1528.
+
+\bibitem{Casadei1}
+D. Casadei, G. Grandi, A. Lega, and C. Rossi,
+``Multilevel operation and input power balancing
+for a dual two-level inverter with insulated DC sources,''
+IEEE Trans. on Industry Applications, vol. 44, no. 6,
+pp. 1815-1824, 2008.
+
+\bibitem{Rossi2}
+C. Rossi, D. Casadei, G. Grandi, and A. Lega,
+``Multilevel Operation and Input Power Balancing for a Dual Two-Level Inverter with Insulated DC Sources,''
+IEEE Trans. on Industry Applications, vol. 44, no. 6, pp. 1815-1824, Nov/Dec 2008.
+
+\bibitem{Zwillinger}
+D. Zwillinger,
+\emph{CRC Standard Mathematical Tables and Formulae.}
+Boca Raton, FL, USA: CRC Press, 1996.
+
+\bibitem{Nam}
+K. H. Nam,
+\emph{AC Motor Control and Electric Vehicle Applications.}
+Boca Raton, FL, USA: CRC Press, 2010.
+
+\bibitem{Morimoto}
+S. Morimoto, Y. Takeda, T. Hirasa, K.Taniguchi,
+``Expansion of Operation Limits for Permanent Magnet Motor
+by Current Vector Control Considering Inverter Capacity,''
+IEEE Trans. On Industry Applications, vol. 30, Sep./Oct. 1990, pp. 866-871.
+
+
+
+\end{thebibliography}
+
+
+\end{document}
+
+
+
+

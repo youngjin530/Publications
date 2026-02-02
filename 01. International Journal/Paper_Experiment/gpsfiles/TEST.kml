@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://earth.google.com/kml/2.0">
+    <Document>
+        <name>Track</name>
+        <description>
+            exported from u-center
+            http://www.u-blox.com
+        </description>
+        <visibility>1</visibility>
+    	<Style id="style5">
+            <LineStyle>
+                <color>7FFF0000</color>
+                <width>7</width>
+            </LineStyle>
+        </Style>
+    	<Style id="style6">
+            <LineStyle>
+                <color>7FFFFF00</color>
+                <width>7</width>
+            </LineStyle>
+        </Style>
+    	<Style id="style7">
+            <LineStyle>
+                <color>7F00FF00</color>
+                <width>7</width>
+            </LineStyle>
+        </Style>
+    	<Style id="style8">
+            <LineStyle>
+                <color>7F00C0FF</color>
+                <width>7</width>
+            </LineStyle>
+        </Style>
+    	<Style id="style15">
+            <LineStyle>
+                <color>7FC000C0</color>
+                <width>7</width>
+            </LineStyle>
+        </Style>
+    	<Style id="style4">
+            <LineStyle>
+                <color>7F0000FF</color>
+                <width>7</width>
+            </LineStyle>
+        </Style>
+    	<Placemark>
+			<visibility>1</visibility>
+			<styleUrl>#style7</styleUrl>
+			<name>3D (absolute)</name>
+		    <LineString>
+                <tessellate>1</tessellate>
+				<extrude>true</extrude>
+                <altitudeMode>absolute</altitudeMode>
+                <coordinates>
+                    127.368855,36.369784,45.50
+                    127.368847,36.369792,45.50
+                    127.368836,36.369802,45.50
+                    127.368824,36.369817,45.50
+                    127.368811,36.369831,45.50
+                    127.368797,36.369842,45.60
+                    127.368784,36.369857,45.50
+                    127.368771,36.369875,45.50
+                    127.368755,36.369892,45.40
+                    127.368738,36.369908,45.50
+                    127.368720,36.369927,45.50
+                    127.368702,36.369949,45.50
+                    127.368683,36.369974,45.50
+                    127.368664,36.369998,45.60
+                    127.368643,36.370021,45.60
+                    127.368622,36.370047,45.50
+                    127.368599,36.370072,45.60
+                    127.368576,36.370099,45.60
+                    127.368551,36.370126,45.60
+                    127.368521,36.370152,45.70
+                    127.368487,36.370177,45.80
+                    127.368449,36.370199,45.90
+                    127.368407,36.370216,45.90
+                    127.368364,36.370232,46.00
+                    127.368318,36.370242,46.00
+                    127.368274,36.370250,46.00
+                    127.368221,36.370254,46.00
+                    127.368166,36.370255,46.10
+                    127.368113,36.370251,46.10
+                    127.368063,36.370242,46.20
+                    127.368017,36.370224,46.20
+                    127.367972,36.370206,46.20
+                    127.367925,36.370182,46.30
+                    127.367882,36.370157,46.30
+                    127.367846,36.370120,46.30
+                    127.367815,36.370075,46.40
+                    127.367787,36.370032,46.40
+                    127.367772,36.369981,46.40
+                    127.367765,36.369943,46.50
+                    127.367764,36.369899,46.50
+                    127.367767,36.369850,46.50
+                    127.367778,36.369803,46.60
+                    127.367803,36.369758,46.60
+                    127.367839,36.369709,46.60
+                </coordinates>
+            </LineString>
+        </Placemark>
+    </Document>
+</kml>
